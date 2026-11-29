@@ -3,277 +3,329 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>von Hoesslin – Goldschmiede</title>
-  <meta name="description" content="von Hoesslin – Goldschmiede-Atelier. Ringe, Ketten und Unikate, von Hand gefertigt. (Demo-Website)">
+  <title>von Hoesslin – Goldschmiede in Hanau</title>
+  <meta name="description" content="Goldschmiede und Werkstatt von Hoesslin in Hanau: Ringe, Ketten, Ohrringe, Armbänder und Einzelanfertigungen.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- gemeinsame Verläufe für alle SVGs -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f3dfa6"/>
-      <stop offset=".35" stop-color="#c9a257"/>
-      <stop offset=".6" stop-color="#8d6a2b"/>
-      <stop offset="1" stop-color="#e2c27d"/>
+    <linearGradient id="grad-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ebd292"/>
+      <stop offset="50%" stop-color="#b88d3c"/>
+      <stop offset="100%" stop-color="#856122"/>
     </linearGradient>
-    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f1d2c0"/>
-      <stop offset=".5" stop-color="#b9806a"/>
-      <stop offset="1" stop-color="#e4b9a2"/>
+    <linearGradient id="grad-rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecc8b6"/>
+      <stop offset="55%" stop-color="#b5765f"/>
+      <stop offset="100%" stop-color="#8b5542"/>
     </linearGradient>
-    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4f4f2"/>
-      <stop offset=".5" stop-color="#9a9a96"/>
-      <stop offset="1" stop-color="#e6e6e2"/>
+    <linearGradient id="grad-silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f3f1"/>
+      <stop offset="50%" stop-color="#a6a6a1"/>
+      <stop offset="100%" stop-color="#767672"/>
     </linearGradient>
-    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".5" stop-color="#cfd8dc"/>
-      <stop offset="1" stop-color="#8fa1a8"/>
+    <linearGradient id="grad-stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#cbd6da"/>
+      <stop offset="100%" stop-color="#84969d"/>
     </linearGradient>
   </defs>
 </svg>
 
 <header class="site-header" id="top">
-  <a class="wordmark" href="#top" aria-label="von Hoesslin, Startseite">
-    <span class="wm-von">von</span><span class="wm-name">Hoesslin</span>
-  </a>
-  <nav class="nav" id="nav" aria-label="Hauptnavigation">
-    <a href="#atelier">Atelier</a>
-    <a href="#kollektion">Kollektion</a>
-    <a href="#handwerk">Handwerk</a>
-    <a href="#material">Material</a>
-    <a href="#termin">Termin</a>
-  </nav>
-  <div class="header-tools">
-    <button class="wish-btn" id="wishBtn" aria-haspopup="dialog">
-      Merkliste <span class="wish-count" id="wishCount">0</span>
-    </button>
-    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span>
-    </button>
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="von Hoesslin Startseite">
+      <span class="brand-prefix">von</span>
+      <span class="brand-name">Hoesslin</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Hauptnavigation">
+      <a href="#kollektion">Kollektion</a>
+      <a href="#werkstatt">Werkstatt</a>
+      <a href="#legierungen">Legierungen</a>
+      <a href="#service">Pflege &amp; Umarbeitung</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="wish-trigger" id="wishOpenBtn" aria-haspopup="dialog">
+        Merkliste
+        <span class="wish-badge" id="wishCount">0</span>
+      </button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main>
-
-  <!-- HERO -->
+  <!-- Einstieg -->
   <section class="hero">
-    <div class="hero-meta">
-      <p>Goldschmiede<br>Atelier &amp; Werkstatt</p>
-      <p class="hero-meta-r">Unikate<br>Auftragsarbeiten</p>
-    </div>
-
-    <h1 class="hero-title" aria-label="Schmuck, der bleibt.">
-      <span class="line"><span>Schmuck,</span></span>
-      <span class="line"><span><em>der</em> bleibt.</span></span>
-    </h1>
-
-    <div class="hero-ring" id="heroRing" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <g class="ring-orbit">
-          <circle cx="200" cy="200" r="150" fill="none" stroke="url(#gold)" stroke-width="26"/>
-          <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="1 7"/>
-          <circle cx="200" cy="200" r="123" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
-        </g>
-        <g transform="translate(200 44)">
-          <polygon points="0,-34 24,-12 14,26 -14,26 -24,-12" fill="url(#stone)" stroke="#6f5524" stroke-width="2"/>
-          <polyline points="-24,-12 0,-2 24,-12 M0,-2 L0,26 M-14,26 L0,-2 L14,26" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="hero-foot">
-      <p class="hero-lead">Wir entwerfen, gießen und fassen jedes Stück selbst – in kleinen Serien, oft nur ein einziges Mal.</p>
-      <a class="link-arrow" href="#kollektion">Kollektion ansehen <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- LAUFBAND -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>750 Gold</span><span>·</span><span>Platin</span><span>·</span><span>Fair gehandelte Steine</span><span>·</span><span>Recyceltes Edelmetall</span><span>·</span><span>Handgraviert</span><span>·</span>
-      <span>750 Gold</span><span>·</span><span>Platin</span><span>·</span><span>Fair gehandelte Steine</span><span>·</span><span>Recyceltes Edelmetall</span><span>·</span><span>Handgraviert</span><span>·</span>
-    </div>
-  </div>
-
-  <!-- ATELIER -->
-  <section class="atelier section" id="atelier">
-    <div class="atelier-label reveal">
-      <span class="idx">01</span>
-      <span>Das Atelier</span>
-    </div>
-    <div class="atelier-body">
-      <p class="statement reveal">
-        Ein Ring wird nicht gekauft, er wird <em>getragen</em> – jahrzehntelang. Deshalb arbeiten wir langsam, mit Feile, Lupe und Geduld.
-      </p>
-      <div class="atelier-cols">
-        <p class="reveal">Von Hoesslin ist eine kleine Goldschmiede. Jede Idee beginnt am Tisch, mit einem Gespräch und einer Bleistiftskizze, und nicht mit einem Katalog.</p>
-        <p class="reveal">Wir verarbeiten ausschließlich recyceltes Edelmetall und Steine, deren Herkunft wir kennen. Was wir fertigen, reparieren und ändern wir auch später noch.</p>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Goldschmiede &amp; Werkstatt · Hanau</p>
+        <h1>Schmuck aus eigener Hand, für den Alltag gemacht.</h1>
+        <p class="hero-text">
+          In unserer Werkstatt entstehen Ringe, Ketten und einzelne Auftragsarbeiten aus recyceltem Gold und Platin. Manche Stücke gibt es nur einmal, andere in kleinen Stückzahlen.
+        </p>
+        <div class="hero-cta">
+          <a href="#kollektion" class="btn btn-primary">Kollektion entdecken</a>
+          <a href="#kontakt" class="btn btn-ghost">Termin anfragen</a>
+        </div>
       </div>
-      <dl class="facts reveal">
-        <div><dt>Gefertigt</dt><dd>von Hand</dd></div>
-        <div><dt>Metall</dt><dd>100&nbsp;% recycelt</dd></div>
-        <div><dt>Auflage</dt><dd>max. 12 Stück</dd></div>
-        <div><dt>Pflege</dt><dd>lebenslang</dd></div>
-      </dl>
-    </div>
-  </section>
 
-  <!-- KOLLEKTION -->
-  <section class="kollektion section" id="kollektion">
-    <div class="section-head">
-      <div class="atelier-label reveal">
-        <span class="idx">02</span>
-        <span>Kollektion</span>
-      </div>
-      <div class="filters" role="tablist" aria-label="Kollektion filtern">
-        <button class="chip is-active" data-filter="alle" role="tab" aria-selected="true">Alle</button>
-        <button class="chip" data-filter="ring" role="tab" aria-selected="false">Ringe</button>
-        <button class="chip" data-filter="kette" role="tab" aria-selected="false">Ketten</button>
-        <button class="chip" data-filter="ohr" role="tab" aria-selected="false">Ohrringe</button>
-        <button class="chip" data-filter="armband" role="tab" aria-selected="false">Armbänder</button>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p class="note">Alle Stücke und Preise auf dieser Seite sind Beispiele einer Demo.</p>
-  </section>
-
-  <!-- HANDWERK -->
-  <section class="handwerk section" id="handwerk">
-    <div class="atelier-label reveal">
-      <span class="idx">03</span>
-      <span>Handwerk</span>
-    </div>
-    <h2 class="h2 reveal">Vier Schritte. <em>Kein Abkürzen.</em></h2>
-    <ol class="steps">
-      <li class="step reveal">
-        <span class="step-n">I</span>
-        <h3>Entwurf</h3>
-        <p>Gespräch, Skizze, Wachsmodell. Sie sehen und halten Ihr Stück, bevor ein Gramm Gold geschmolzen wird.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step-n">II</span>
-        <h3>Guss</h3>
-        <p>Das Wachs weicht dem Metall. Im Feuer entsteht der Rohling, den wir anschließend von Hand ausarbeiten.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step-n">III</span>
-        <h3>Fassung</h3>
-        <p>Jeder Stein wird einzeln eingepasst. Krappen, Zargen, Pavé – ruhig, präzise, unter der Lupe.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step-n">IV</span>
-        <h3>Politur</h3>
-        <p>Matt gebürstet, hochglänzend oder gehämmert. Die Oberfläche entscheidet, wie das Licht auf dem Stück liegt.</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- MATERIAL -->
-  <section class="material section" id="material">
-    <div class="atelier-label reveal">
-      <span class="idx">04</span>
-      <span>Material</span>
-    </div>
-    <div class="mat-wrap">
-      <div class="mat-pick" id="matPick" role="tablist" aria-label="Material wählen">
-        <button class="mat is-active" data-mat="gelb" role="tab" aria-selected="true">
-          <i style="--c:url(#gold)"></i><span>Gelbgold</span>
-        </button>
-        <button class="mat" data-mat="rose" role="tab" aria-selected="false">
-          <i></i><span>Roségold</span>
-        </button>
-        <button class="mat" data-mat="weiss" role="tab" aria-selected="false">
-          <i></i><span>Weißgold</span>
-        </button>
-        <button class="mat" data-mat="platin" role="tab" aria-selected="false">
-          <i></i><span>Platin</span>
-        </button>
-      </div>
-      <div class="mat-view">
-        <div class="mat-swatch" id="matSwatch"></div>
-        <div class="mat-text">
-          <h3 id="matTitle">Gelbgold 750</h3>
-          <p id="matDesc"></p>
-          <ul id="matList"></ul>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-art" id="heroRing">
+          <svg viewBox="0 0 320 320">
+            <g class="ring-group">
+              <circle cx="160" cy="176" r="96" fill="none" stroke="url(#grad-gold)" stroke-width="24"/>
+              <circle cx="160" cy="176" r="96" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-dasharray="2 6"/>
+              <circle cx="160" cy="176" r="82" fill="none" stroke="rgba(24,22,18,0.2)" stroke-width="1"/>
+            </g>
+            <g transform="translate(160 66)">
+              <polygon points="0,-24 18,-8 11,18 -11,18 -18,-8" fill="url(#grad-stone)" stroke="#6c5120" stroke-width="1.8"/>
+              <polyline points="-18,-8 0,-1 18,-8 M0,-1 L0,18 M-11,18 L0,-1 L11,18" fill="none" stroke="rgba(24,22,18,0.28)" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-caption">
+          <span>Ring Solstice · 750 Gelbgold</span>
+          <span>Einzelstück aus der Werkstatt</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TERMIN -->
-  <section class="termin section" id="termin">
-    <div class="termin-left">
-      <div class="atelier-label reveal">
-        <span class="idx">05</span>
-        <span>Termin</span>
+  <!-- Kollektion -->
+  <section class="section" id="kollektion">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Auswahl</p>
+        <h2>Aktuelle Kollektion</h2>
       </div>
-      <h2 class="h2 reveal">Erzählen Sie uns, <em>was Sie suchen.</em></h2>
-      <p class="reveal">Beratung im Atelier nur nach Vereinbarung – damit wir uns Zeit für Sie nehmen können.</p>
-      <address class="reveal">
-        Musterstraße 12<br>
-        63450 Hanau<br>
-        <a href="mailto:atelier@hoesslin.example">atelier@hoesslin.example</a>
-        <small>Beispieladresse – Demo</small>
-      </address>
+      <p class="section-sub">
+        Auf jedes Stück klicken Sie für Maße, Steindetails und Verfügbarkeit – oder merken es direkt für eine Anfrage.
+      </p>
     </div>
 
-    <form class="form reveal" id="form" novalidate>
-      <label>
-        <span>Name</span>
-        <input type="text" name="name" required autocomplete="name">
-      </label>
-      <label>
-        <span>E-Mail</span>
-        <input type="email" name="mail" required autocomplete="email">
-      </label>
-      <label>
-        <span>Anliegen</span>
-        <select name="thema">
-          <option>Beratung zu einem Unikat</option>
-          <option>Trauringe</option>
-          <option>Umarbeitung / Reparatur</option>
-          <option>Ankauf von Altgold</option>
-        </select>
-      </label>
-      <label>
-        <span>Nachricht</span>
-        <textarea name="msg" rows="4"></textarea>
-      </label>
-      <button type="submit" class="btn">Anfrage senden</button>
-      <p class="form-ok" id="formOk" role="status" hidden>Danke – in dieser Demo wird nichts verschickt, aber so würde es aussehen.</p>
-    </form>
+    <div class="catalog-bar">
+      <div class="filter-group" role="group" aria-label="Kategorien filtern">
+        <button type="button" class="filter-pill is-active" data-filter="alle">Alle</button>
+        <button type="button" class="filter-pill" data-filter="ring">Ringe</button>
+        <button type="button" class="filter-pill" data-filter="kette">Ketten</button>
+        <button type="button" class="filter-pill" data-filter="ohr">Ohrringe</button>
+        <button type="button" class="filter-pill" data-filter="armband">Armbänder</button>
+      </div>
+
+      <div class="catalog-controls">
+        <label class="search-box">
+          <span class="visually-hidden">Schmuckstück suchen</span>
+          <input type="search" id="searchInput" placeholder="Suchen (z. B. Saphir, Platin)…" autocomplete="off">
+        </label>
+        <label class="sort-box">
+          <span class="visually-hidden">Sortieren nach</span>
+          <select id="sortSelect">
+            <option value="default">Sortierung: Auswahl</option>
+            <option value="price-asc">Preis: aufsteigend</option>
+            <option value="price-desc">Preis: absteigend</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>Keine passenden Stücke gefunden. Versuchen Sie einen anderen Suchbegriff oder Filter.</p>
   </section>
 
+  <!-- Werkstatt -->
+  <section class="section section-alt" id="werkstatt">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Arbeitsweise</p>
+        <h2>Wie ein Stück in unserer Werkstatt entsteht</h2>
+      </div>
+      <p class="section-sub">
+        Wir fertigen ohne Fließband. Viele Schritte passieren am Werkbrett, bevor ein Stein gefasst wird.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      <article class="process-card">
+        <span class="process-step">01</span>
+        <h3>Gespräch &amp; Skizze</h3>
+        <p>Wir klären Tragekomfort, Proportionen und Material. Bei Sonderanfertigungen fertigen wir vorab Zeichnungen oder ein Modell.</p>
+      </article>
+      <article class="process-card">
+        <span class="process-step">02</span>
+        <h3>Schmelzen &amp; Formen</h3>
+        <p>Wir arbeiten mit recyceltem Edelmetall. Aus Rohlingen entstehen Schienen, Zargen oder Krappen – teils gegossen, teils geschmiedet.</p>
+      </article>
+      <article class="process-card">
+        <span class="process-step">03</span>
+        <h3>Fassen unter der Lupe</h3>
+        <p>Jeder Stein wird auf Sitz und Lichteinfall geprüft und sauber eingefasst, damit er auch im täglichen Tragen sicher hält.</p>
+      </article>
+      <article class="process-card">
+        <span class="process-step">04</span>
+        <h3>Oberfläche &amp; Schliff</h3>
+        <p>Ob seidenmatt, gebürstet, gehämmert oder spiegelnd poliert: Die Oberfläche bestimmt, wie sich das Stück anfühlt.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Legierungen -->
+  <section class="section" id="legierungen">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Materialkunde</p>
+        <h2>Edelmetalle &amp; Legierungen</h2>
+      </div>
+      <p class="section-sub">
+        Wählen Sie ein Metall, um Eigenschaften, Alltagstauglichkeit und typische Einsatzbereiche zu vergleichen.
+      </p>
+    </div>
+
+    <div class="alloy-layout">
+      <div class="alloy-tabs" id="alloyTabs" role="tablist" aria-label="Legierung wählen">
+        <button type="button" class="alloy-btn is-active" data-alloy="gelb" role="tab" aria-selected="true">
+          <span class="dot dot-gelb"></span>
+          <span>Gelbgold 750</span>
+        </button>
+        <button type="button" class="alloy-btn" data-alloy="rose" role="tab" aria-selected="false">
+          <span class="dot dot-rose"></span>
+          <span>Roségold 750</span>
+        </button>
+        <button type="button" class="alloy-btn" data-alloy="weiss" role="tab" aria-selected="false">
+          <span class="dot dot-weiss"></span>
+          <span>Weißgold 750</span>
+        </button>
+        <button type="button" class="alloy-btn" data-alloy="platin" role="tab" aria-selected="false">
+          <span class="dot dot-platin"></span>
+          <span>Platin 950</span>
+        </button>
+      </div>
+
+      <div class="alloy-panel" id="alloyPanel">
+        <div class="alloy-orb-wrap">
+          <div class="alloy-orb" id="alloyOrb"></div>
+        </div>
+        <div class="alloy-details">
+          <h3 id="alloyTitle">Gelbgold 750</h3>
+          <p id="alloyDesc"></p>
+          <dl class="alloy-specs" id="alloySpecs"></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pflege & Umarbeitung -->
+  <section class="section section-alt" id="service">
+    <div class="service-box">
+      <div>
+        <p class="eyebrow">Werkstatt-Service</p>
+        <h2>Weitenänderungen, Pflege und Umarbeiten</h2>
+        <p class="service-lead">
+          Schmuck begleitet Menschen über Jahre – und verändert sich manchmal mit ihnen. Alte Erbstücke oder nicht mehr getragene Ringe lassen sich oft sinnvoll neu verarbeiten.
+        </p>
+      </div>
+      <ul class="service-list">
+        <li>
+          <strong>Weite anpassen &amp; richten</strong>
+          <span>Ringe enger oder weiter machen, verformte Schienen ausrichten.</span>
+        </li>
+        <li>
+          <strong>Fassungen prüfen &amp; auffrischen</strong>
+          <span>Steinsitz kontrollieren, Ultraschallreinigung und Oberflächen auffrischen.</span>
+        </li>
+        <li>
+          <strong>Umarbeitung von Altgold</strong>
+          <span>Vorhandenes Edelmetall prüfen, anrechnen oder in ein neues Stück einarbeiten.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="section" id="kontakt">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow">Kontakt &amp; Beratung</p>
+        <h2>Sprechen Sie uns gerne an</h2>
+        <p>
+          Für eine persönliche Beratung oder Trauring-Gespräche nehmen wir uns gerne Zeit. Schreiben Sie uns kurz, worum es geht – wir melden uns zeitnah zurück.
+        </p>
+
+        <div class="info-blocks">
+          <div>
+            <h3>Atelier</h3>
+            <address>
+              von Hoesslin Goldschmiede<br>
+              Hammerstraße 18<br>
+              63450 Hanau
+            </address>
+          </div>
+          <div>
+            <h3>Direkt</h3>
+            <p>
+              <a href="mailto:werkstatt@von-hoesslin.de">werkstatt@von-hoesslin.de</a><br>
+              <a href="tel:+496181000000">+49 6181 000000</a>
+            </p>
+          </div>
+          <div>
+            <h3>Werkstattzeiten</h3>
+            <p>
+              Di–Fr: 10:00–18:00 Uhr<br>
+              Sa: nach Vereinbarung
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span>Ihr Name *</span>
+            <input type="text" name="name" required autocomplete="name" placeholder="Anna Berger">
+          </label>
+          <label class="field">
+            <span>E-Mail-Adresse *</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="anna@beispiel.de">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Thema</span>
+          <select name="topic" id="topicSelect">
+            <option value="Beratung zu einem Schmuckstück">Beratung zu einem Schmuckstück</option>
+            <option value="Trauringe & Anfertigung">Trauringe &amp; Anfertigung</option>
+            <option value="Reparatur, Weite & Pflege">Reparatur, Weite &amp; Pflege</option>
+            <option value="Umarbeitung von Altgold">Umarbeitung von Altgold</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Nachricht</span>
+          <textarea name="message" id="messageField" rows="4" placeholder="Wunschgröße, Fragen zu einem bestimmten Stück oder Terminwünsche…"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Anfrage absenden</button>
+          <p class="form-feedback" id="formFeedback" role="status" hidden></p>
+        </div>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="foot-brand">
-    <span class="wm-von">von</span><span class="wm-name">Hoesslin</span>
-  </div>
-  <p>© <span id="year"></span> von Hoesslin · Demo-Website</p>
-  <p class="foot-links"><a href="#top">Nach oben ↑</a></p>
-</footer>
-
-<!-- MERKLISTE -->
-<div class="drawer-bg" id="drawerBg" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-label="Merkliste" aria-hidden="true">
-  <div class="drawer-head">
-    <h3>Merkliste</h3>
-    <button class="drawer-close" id="drawerClose" aria-label="Schließen">✕</button>
-  </div>
-  <ul class="drawer-list" id="drawerList"></ul>
-  <div class="drawer-foot">
-    <a class="btn" id="drawerMail" href="#">Anfrage dazu senden</a>
-  </div>
-</aside>
-
-<script src="script.js"></script>
-</body>
-</html>
+  <div class="footer-inner">
+    <div class="footer-brand">
